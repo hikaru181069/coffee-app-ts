@@ -38,7 +38,8 @@ app.onError((err, c) => {
     {
       error: {
         code: "internal_error",
-        message: "サーバーでエラーが起きました。時間をおいてもう一度試してください",
+        message:
+          "サーバーでエラーが起きました。時間をおいてもう一度試してください",
       },
     },
     500,
