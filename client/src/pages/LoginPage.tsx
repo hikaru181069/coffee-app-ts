@@ -32,8 +32,11 @@ export function LoginPage() {
   }
 
   return (
-    <form onSubmit={handleSubmit}>
-      <h1>{t("pages.login")}</h1>
+    <form
+      onSubmit={handleSubmit}
+      className="mx-auto flex max-w-sm flex-col gap-4"
+    >
+      <h1 className="text-2xl font-bold">{t("pages.login")}</h1>
       <label>
         {t("login.email")}
         <input
@@ -50,12 +53,23 @@ export function LoginPage() {
           onChange={(e) => setPassword(e.target.value)}
         />
       </label>
-      {error && <p>{t(`errors.${error}`)}</p>}
-      <button type="submit">{t("login.submit")}</button>
-      <Link to="/register">{t("login.toRegister")}</Link>
-      <button type="button" onClick={handleDemo}>
+      {error && <p className="text-red-400">{t(`errors.${error}`)}</p>}
+      <button
+        type="submit"
+        className="rounded bg-blue-600 px-4 py-2 hover:bg-blue-500"
+      >
+        {t("login.submit")}
+      </button>
+      <button
+        type="button"
+        onClick={handleDemo}
+        className="rounded border border-neutral-700 px-4 py-2 hover:bg-neutral-900"
+      >
         {t("login.demo")}
       </button>
+      <Link to="/register" className="text-center text-blue-400">
+        {t("login.toRegister")}
+      </Link>
     </form>
   );
 }

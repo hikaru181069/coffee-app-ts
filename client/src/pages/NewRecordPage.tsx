@@ -34,7 +34,7 @@ export function NewRecordPage() {
   // 3. 画面の形を返す
   return (
     <div>
-      <h1>{t("pages.newRecord")}</h1>
+      <h1 className="mb-4 text-2xl font-bold">{t("pages.newRecord")}</h1>
       <RecordForm error={error} onSubmit={handleSubmit} />
     </div>
   );

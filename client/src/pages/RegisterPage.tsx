@@ -29,8 +29,11 @@ export function RegisterPage() {
   }
 
   return (
-    <form onSubmit={handleSubmit}>
-      <h1>{t("pages.register")}</h1>
+    <form
+      onSubmit={handleSubmit}
+      className="mx-auto flex max-w-sm flex-col gap-4"
+    >
+      <h1 className="text-2xl font-bold">{t("pages.register")}</h1>
       <label>
         {t("register.name")}
         <input value={name} onChange={(e) => setName(e.target.value)} />
@@ -51,9 +54,16 @@ export function RegisterPage() {
           onChange={(e) => setPassword(e.target.value)}
         />
       </label>
-      {error && <p>{t(`errors.${error}`)}</p>}
-      <button type="submit">{t("register.submit")}</button>
-      <Link to="/login">{t("register.toLogin")}</Link>
+      {error && <p className="text-red-400">{t(`errors.${error}`)}</p>}
+      <button
+        type="submit"
+        className="rounded bg-blue-600 px-4 py-2 hover:bg-blue-500"
+      >
+        {t("register.submit")}
+      </button>
+      <Link to="/login" className="text-center text-blue-400">
+        {t("register.toLogin")}
+      </Link>
     </form>
   );
 }

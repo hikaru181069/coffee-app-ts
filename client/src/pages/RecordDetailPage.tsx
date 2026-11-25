@@ -52,14 +52,32 @@ export function RecordDetailPage() {
   if (!record) return <p>{t("detail.loading")}</p>;
 
   return (
-    <div>
-      <h1>{record.name}</h1>
-      <p>{record.drankOn}</p>
-      <p>{t(`detail.place.${record.place}`)}</p>
-      {record.rating && <p>{record.rating}/10</p>}
-      {record.notes && <p>{record.notes}</p>}
-      <Link to={`/records/${record.id}/edit`}>{t("detail.edit")}</Link>
-      <button onClick={handleDelete}>{t("detail.delete")}</button>
+    <div className="rounded-lg border border-neutral-700 p-6">
+      <h1 className="text-2xl font-bold">{record.name}</h1>
+      <p className="text-sm text-neutral-400">{record.drankOn}</p>
+      <p className="text-sm text-neutral-400">
+        {t(`detail.place.${record.place}`)}
+      </p>
+      {record.rating && (
+        <p className="mt-4 text-xl text-yellow-300">{record.rating}/10</p>
+      )}
+      {record.notes && (
+        <p className="mt-4 whitespace-pre-wrap">{record.notes}</p>
+      )}
+      <div className="mt-6 flex gap-4">
+        <Link
+          to={`/records/${record.id}/edit`}
+          className="rounded bg-blue-600 px-4 py-2 hover:bg-blue-500"
+        >
+          {t("detail.edit")}
+        </Link>
+        <button
+          onClick={handleDelete}
+          className="rounded border border-red-500 px-4 py-2 text-red-400 hover:bg-red-950"
+        >
+          {t("detail.delete")}
+        </button>
+      </div>
     </div>
   );
 }

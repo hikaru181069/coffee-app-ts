@@ -96,7 +96,7 @@ export function RecordForm({ initial, error, onSubmit }: Props) {
 
   // 3. 画面の形を返す
   return (
-    <form onSubmit={handleSubmit}>
+    <form onSubmit={handleSubmit} className="flex flex-col gap-4">
       <label>
         {t("form.name")}
         <input value={name} onChange={(e) => setName(e.target.value)} />
@@ -155,10 +155,10 @@ export function RecordForm({ initial, error, onSubmit }: Props) {
           ))}
         </select>
       </label>
-      <fieldset>
+      <fieldset className="flex flex-wrap gap-x-4 gap-y-2">
         <legend>{t("form.varieties")}</legend>
         {options?.varieties.map((o) => (
-          <label key={o.id}>
+          <label key={o.id} className="flex gap-2">
             <input
               type="checkbox"
               checked={varietyIds.includes(o.id)}
@@ -168,10 +168,10 @@ export function RecordForm({ initial, error, onSubmit }: Props) {
           </label>
         ))}
       </fieldset>
-      <fieldset>
+      <fieldset className="flex flex-wrap gap-x-4 gap-y-2">
         <legend>{t("form.flavors")}</legend>
         {options?.flavors.map((o) => (
-          <label key={o.id}>
+          <label key={o.id} className="flex gap-2">
             <input
               type="checkbox"
               checked={flavorIds.includes(o.id)}
@@ -195,8 +195,13 @@ export function RecordForm({ initial, error, onSubmit }: Props) {
         {t("form.notes")}
         <textarea value={notes} onChange={(e) => setNotes(e.target.value)} />
       </label>
-      {error && <p>{t(`errors.${error}`)}</p>}
-      <button type="submit">{t("form.submit")}</button>
+      {error && <p className="text-red-400">{t(`errors.${error}`)}</p>}
+      <button
+        type="submit"
+        className="rounded bg-blue-600 px-4 py-2 hover:bg-blue-500"
+      >
+        {t("form.submit")}
+      </button>
     </form>
   );
 }

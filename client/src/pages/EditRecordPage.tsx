@@ -53,7 +53,7 @@ export function EditRecordPage() {
 
   return (
     <div>
-      <h1>{t("pages.editRecord")}</h1>
+      <h1 className="mb-4 text-2xl font-bold">{t("pages.editRecord")}</h1>
       <RecordForm initial={initial} error={error} onSubmit={handleSubmit} />
     </div>
   );
