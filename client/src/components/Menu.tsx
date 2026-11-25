@@ -15,13 +15,17 @@ export function Menu() {
   }
 
   return (
-    <nav>
-      <Link to="/home">{t("pages.home")}</Link>
+    <nav className="flex items-center gap-4 border-b border-neutral-700 px-4 py-3">
+      <Link to="/home" className="font-bold">
+        {t("pages.home")}
+      </Link>
       <Link to="/records">{t("pages.records")}</Link>
       <Link to="/records/new">{t("pages.newRecord")}</Link>
       <Link to="/profile">{t("pages.profile")}</Link>
-      <button onClick={switchLanguage}>{t("switchLanguage")}</button>
-      <button onClick={handleLogout}>{t("menu.logout")}</button>
+      <div className="ml-auto flex gap-2">
+        <button onClick={switchLanguage}>{t("switchLanguage")}</button>
+        <button onClick={handleLogout}>{t("menu.logout")}</button>
+      </div>
     </nav>
   );
 }

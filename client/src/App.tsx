@@ -13,18 +13,22 @@ function App() {
 
   return (
     <>
-      <Menu />
-      <Routes>
-        <Route path="/" element={<p>{t("pages.top")}</p>} />
-        <Route path="/login" element={<LoginPage />} />
-        <Route path="/home" element={<p>{t("pages.home")}</p>} />
-        <Route path="/register" element={<RegisterPage />} />
-        <Route path="/records" element={<RecordsPage />} />
-        <Route path="/records/new" element={<NewRecordPage />} />
-        <Route path="/records/:id" element={<RecordDetailPage />} />
-        <Route path="/records/:id/edit" element={<EditRecordPage />} />
-        <Route path="/profile" element={<p>{t("pages.profile")}</p>} />
-      </Routes>
+      <div className="min-h-screen bg-black text-neutral-50">
+        <Menu />
+        <main className="mx-auto max-w-4xl p-4">
+          <Routes>
+            <Route path="/" element={<p>{t("pages.top")}</p>} />
+            <Route path="/login" element={<LoginPage />} />
+            <Route path="/home" element={<p>{t("pages.home")}</p>} />
+            <Route path="/register" element={<RegisterPage />} />
+            <Route path="/records" element={<RecordsPage />} />
+            <Route path="/records/new" element={<NewRecordPage />} />
+            <Route path="/records/:id" element={<RecordDetailPage />} />
+            <Route path="/records/:id/edit" element={<EditRecordPage />} />
+            <Route path="/profile" element={<p>{t("pages.profile")}</p>} />
+          </Routes>
+        </main>
+      </div>
     </>
   );
 }
