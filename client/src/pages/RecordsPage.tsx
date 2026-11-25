@@ -6,7 +6,7 @@ type CoffeeRecord = {
   id: number;
   name: string;
   drankOn: string;
-  rating: number;
+  rating: number | null;
 };
 
 export function RecordsPage() {
@@ -28,12 +28,20 @@ export function RecordsPage() {
 
   return (
     <div>
-      <h1>{t("pages.records")}</h1>
-      <ul>
+      <h1 className="mb-4 text-2xl font-bold">{t("pages.records")}</h1>
+      <ul className="grid gap-4 sm:grid-cols-2">
         {records.map((record) => (
           <li key={record.id}>
-            <Link to={`/records/${record.id}`}>{record.name}</Link>
-            {record.drankOn} {record.rating}/10
+            <Link
+              to={`/records/${record.id}`}
+              className="block rounded-lg border border-neutral-700 p-4 hover:border-blue-500"
+            >
+              <p className="font-bold">{record.name}</p>
+              <p className="text-sm text-neutral-400">{record.drankOn}</p>
+              {record.rating !== null && (
+                <p className="text-yellow-300">{record.rating}/10</p>
+              )}
+            </Link>
           </li>
         ))}
       </ul>
