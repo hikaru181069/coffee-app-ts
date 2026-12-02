@@ -1,16 +1,8 @@
 import { useEffect, useState } from "react";
 import type { FormEvent } from "react";
 import { useTranslation } from "react-i18next";
-
-type Option = { id: number; name: string; nameEn: string };
-
-type Options = {
-  origins: Option[];
-  varieties: Option[];
-  processes: Option[];
-  roastLevels: Option[];
-  flavors: Option[];
-};
+import { optionName } from "../lib/options.ts";
+import type { Options } from "../lib/options.ts";
 
 // 入力欄の中身。作る画面と直す画面で、サーバーに送る形
 export type RecordValues = {
@@ -70,10 +62,6 @@ export function RecordForm({ initial, error, onSubmit }: Props) {
   }, []);
 
   // 2. ボタンなどを押したときの処理
-  function optionName(option: Option) {
-    return i18n.language === "en" ? option.nameEn : option.name;
-  }
-
   function toggle(ids: number[], id: number) {
     return ids.includes(id) ? ids.filter((x) => x !== id) : [...ids, id];
   }
@@ -122,7 +110,7 @@ export function RecordForm({ initial, error, onSubmit }: Props) {
           <option value="">{t("form.none")}</option>
           {options?.origins.map((o) => (
             <option key={o.id} value={o.id}>
-              {optionName(o)}
+              {optionName(o, i18n.language)}
             </option>
           ))}
         </select>
@@ -136,7 +124,7 @@ export function RecordForm({ initial, error, onSubmit }: Props) {
           <option value="">{t("form.none")}</option>
           {options?.processes.map((o) => (
             <option key={o.id} value={o.id}>
-              {optionName(o)}
+              {optionName(o, i18n.language)}
             </option>
           ))}
         </select>
@@ -150,7 +138,7 @@ export function RecordForm({ initial, error, onSubmit }: Props) {
           <option value="">{t("form.none")}</option>
           {options?.roastLevels.map((o) => (
             <option key={o.id} value={o.id}>
-              {optionName(o)}
+              {optionName(o, i18n.language)}
             </option>
           ))}
         </select>
@@ -164,7 +152,7 @@ export function RecordForm({ initial, error, onSubmit }: Props) {
               checked={varietyIds.includes(o.id)}
               onChange={() => setVarietyIds(toggle(varietyIds, o.id))}
             />
-            {optionName(o)}
+            {optionName(o, i18n.language)}
           </label>
         ))}
       </fieldset>
@@ -177,7 +165,7 @@ export function RecordForm({ initial, error, onSubmit }: Props) {
               checked={flavorIds.includes(o.id)}
               onChange={() => setFlavorIds(toggle(flavorIds, o.id))}
             />
-            {optionName(o)}
+            {optionName(o, i18n.language)}
           </label>
         ))}
       </fieldset>

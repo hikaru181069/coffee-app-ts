@@ -1,6 +1,8 @@
 import { useEffect, useState } from "react";
 import { Link, useNavigate, useParams } from "react-router";
 import { useTranslation } from "react-i18next";
+import { optionName } from "../lib/options.ts";
+import type { Option, Options } from "../lib/options.ts";
 
 type CoffeeRecord = {
   id: number;
@@ -9,15 +11,21 @@ type CoffeeRecord = {
   place: "home" | "cafe";
   rating: number | null;
   notes: string | null;
+  originId: number | null;
+  processId: number | null;
+  roastLevelId: number | null;
+  varietyIds: number[];
+  flavorIds: number[];
 };
 
 export function RecordDetailPage() {
   // 1. 道具と値を用意する
-  const { t } = useTranslation();
+  const { t, i18n } = useTranslation();
   const navigate = useNavigate();
   const { id } = useParams();
   const [record, setRecord] = useState<CoffeeRecord | null>(null);
   const [notFound, setNotFound] = useState(false);
+  const [options, setOptions] = useState<Options | null>(null);
 
   useEffect(() => {
     async function load() {
@@ -35,6 +43,14 @@ export function RecordDetailPage() {
     load();
   }, [id, navigate]);
 
+  useEffect(() => {
+    async function loadOptions() {
+      const res = await fetch("/api/options");
+      setOptions(await res.json());
+    }
+    loadOptions();
+  }, []);
+
   // 2. ボタンなどを押したときの処理
   async function handleDelete() {
     if (!confirm(t("detail.confirmDelete"))) return;
@@ -47,9 +63,41 @@ export function RecordDetailPage() {
     navigate("/records");
   }
 
+  // 番号の並びから、名前の並びを作る
+  function pick(list: Option[], ids: (number | null)[]) {
+    return list
+      .filter((option) => ids.includes(option.id))
+      .map((option) => optionName(option, i18n.language));
+  }
+
   // 3. 画面の形を返す
   if (notFound) return <p>{t("detail.notFound")}</p>;
   if (!record) return <p>{t("detail.loading")}</p>;
+
+  const tags = options
+    ? [
+        {
+          label: t("form.origin"),
+          names: pick(options.origins, [record.originId]),
+        },
+        {
+          label: t("form.varieties"),
+          names: pick(options.varieties, record.varietyIds),
+        },
+        {
+          label: t("form.process"),
+          names: pick(options.processes, [record.processId]),
+        },
+        {
+          label: t("form.roastLevel"),
+          names: pick(options.roastLevels, [record.roastLevelId]),
+        },
+        {
+          label: t("form.flavors"),
+          names: pick(options.flavors, record.flavorIds),
+        },
+      ]
+    : [];
 
   return (
     <div className="rounded-lg border border-neutral-700 p-6">
@@ -64,6 +112,25 @@ export function RecordDetailPage() {
       {record.notes && (
         <p className="mt-4 whitespace-pre-wrap">{record.notes}</p>
       )}
+      <dl className="mt-4 flex flex-col gap-2">
+        {tags
+          .filter((tag) => tag.names.length > 0)
+          .map((tag) => (
+            <div key={tag.label} className="flex gap-4">
+              <dt className="w-24 shrink-0 text-neutral-400">{tag.label}</dt>
+              <dd className="flex flex-wrap gap-2">
+                {tag.names.map((name) => (
+                  <span
+                    key={name}
+                    className="rounded-full bg-neutral-800 px-3 py-1 text-sm"
+                  >
+                    {name}
+                  </span>
+                ))}
+              </dd>
+            </div>
+          ))}
+      </dl>
       <div className="mt-6 flex gap-4">
         <Link
           to={`/records/${record.id}/edit`}
