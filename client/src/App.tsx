@@ -8,6 +8,8 @@ import { NewRecordPage } from "./pages/NewRecordPage.tsx";
 import { Menu } from "./components/Menu.tsx";
 import { EditRecordPage } from "./pages/EditRecordPage.tsx";
 import { HomePage } from "./pages/HomePage.tsx";
+import { TopPage } from "./pages/TopPage.tsx";
+import { NotFoundPage } from "./pages/NotFoundPage.tsx";
 
 function App() {
   const { t } = useTranslation();
@@ -18,7 +20,6 @@ function App() {
         <Menu />
         <main className="mx-auto max-w-4xl p-4">
           <Routes>
-            <Route path="/" element={<p>{t("pages.top")}</p>} />
             <Route path="/login" element={<LoginPage />} />
             <Route path="/home" element={<HomePage />} />
             <Route path="/register" element={<RegisterPage />} />
@@ -27,6 +28,8 @@ function App() {
             <Route path="/records/:id" element={<RecordDetailPage />} />
             <Route path="/records/:id/edit" element={<EditRecordPage />} />
             <Route path="/profile" element={<p>{t("pages.profile")}</p>} />
+            <Route path="/" element={<TopPage />} />
+            <Route path="*" element={<NotFoundPage />} />
           </Routes>
         </main>
       </div>

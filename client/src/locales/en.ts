@@ -46,6 +46,16 @@ export const en = {
     },
   },
 
+  top: {
+    title: "Coffee Log",
+    description: "Record the coffee you drink and find your taste",
+  },
+
+  notFound: {
+    title: "Page not found",
+    toTop: "Back to top",
+  },
+
   home: {
     recent: "Recent records",
     newRecord: "New record",

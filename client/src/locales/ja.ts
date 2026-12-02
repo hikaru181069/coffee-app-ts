@@ -55,6 +55,16 @@ export const ja = {
     flavors: "フレーバー",
   },
 
+  top: {
+    title: "コーヒーの記録",
+    description: "飲んだコーヒーを記録して、好みを見つけよう",
+  },
+
+  notFound: {
+    title: "ページが見つかりません",
+    toTop: "トップページへ",
+  },
+
   home: {
     recent: "最近の記録",
     newRecord: "新しく記録をする",
