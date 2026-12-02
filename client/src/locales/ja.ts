@@ -55,6 +55,13 @@ export const ja = {
     flavors: "フレーバー",
   },
 
+  home: {
+    recent: "最近の記録",
+    newRecord: "新しく記録をする",
+    seeAll: "全ての記録を見る",
+    empty: "まだ記録がありません",
+  },
+
   menu: {
     logout: "ログアウト",
   },

@@ -7,6 +7,7 @@ import { RecordDetailPage } from "./pages/RecordDetailPage.tsx";
 import { NewRecordPage } from "./pages/NewRecordPage.tsx";
 import { Menu } from "./components/Menu.tsx";
 import { EditRecordPage } from "./pages/EditRecordPage.tsx";
+import { HomePage } from "./pages/HomePage.tsx";
 
 function App() {
   const { t } = useTranslation();
@@ -19,7 +20,7 @@ function App() {
           <Routes>
             <Route path="/" element={<p>{t("pages.top")}</p>} />
             <Route path="/login" element={<LoginPage />} />
-            <Route path="/home" element={<p>{t("pages.home")}</p>} />
+            <Route path="/home" element={<HomePage />} />
             <Route path="/register" element={<RegisterPage />} />
             <Route path="/records" element={<RecordsPage />} />
             <Route path="/records/new" element={<NewRecordPage />} />

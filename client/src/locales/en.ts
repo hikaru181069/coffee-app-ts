@@ -46,6 +46,13 @@ export const en = {
     },
   },
 
+  home: {
+    recent: "Recent records",
+    newRecord: "New record",
+    seeAll: "See all records",
+    empty: "No records yet",
+  },
+
   menu: {
     logout: "Log out",
   },
