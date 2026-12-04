@@ -3,6 +3,7 @@ import { HTTPException } from "hono/http-exception";
 import { authRoutes } from "./auth/routes.ts";
 import { optionsRoutes } from "./options/routes.ts";
 import { recordsRoutes } from "./records/routes.ts";
+import { serveStatic } from "@hono/node-server/serve-static";
 
 export const app = new Hono();
 
@@ -13,6 +14,12 @@ app.get("/api/health", (c) => {
 app.route("/api/auth", authRoutes);
 app.route("/api/options", optionsRoutes);
 app.route("/api/records", recordsRoutes);
+
+app.all("/api/*", (c) => c.notFound());
+
+app.use("*", serveStatic({ root: "../client/dist" }));
+
+app.get("*", serveStatic({ path: "../client/dist/index.html" }));
 
 app.notFound((c) => {
   return c.json(
