@@ -63,11 +63,9 @@ export function RecordDetailPage() {
     navigate("/records");
   }
 
-  // 番号の並びから、名前の並びを作る
+  // 番号の並びから、合う選択肢だけを取り出す
   function pick(list: Option[], ids: (number | null)[]) {
-    return list
-      .filter((option) => ids.includes(option.id))
-      .map((option) => optionName(option, i18n.language));
+    return list.filter((option) => ids.includes(option.id));
   }
 
   // 3. 画面の形を返す
@@ -78,23 +76,28 @@ export function RecordDetailPage() {
     ? [
         {
           label: t("form.origin"),
-          names: pick(options.origins, [record.originId]),
+          param: "origin",
+          options: pick(options.origins, [record.originId]),
         },
         {
           label: t("form.varieties"),
-          names: pick(options.varieties, record.varietyIds),
+          param: "variety",
+          options: pick(options.varieties, record.varietyIds),
         },
         {
           label: t("form.process"),
-          names: pick(options.processes, [record.processId]),
+          param: "process",
+          options: pick(options.processes, [record.processId]),
         },
         {
           label: t("form.roastLevel"),
-          names: pick(options.roastLevels, [record.roastLevelId]),
+          param: "roast",
+          options: pick(options.roastLevels, [record.roastLevelId]),
         },
         {
           label: t("form.flavors"),
-          names: pick(options.flavors, record.flavorIds),
+          param: "flavor",
+          options: pick(options.flavors, record.flavorIds),
         },
       ]
     : [];
@@ -114,18 +117,19 @@ export function RecordDetailPage() {
       )}
       <dl className="mt-4 flex flex-col gap-2">
         {tags
-          .filter((tag) => tag.names.length > 0)
+          .filter((tag) => tag.options.length > 0)
           .map((tag) => (
             <div key={tag.label} className="flex gap-4">
               <dt className="w-24 shrink-0 text-neutral-400">{tag.label}</dt>
               <dd className="flex flex-wrap gap-2">
-                {tag.names.map((name) => (
-                  <span
-                    key={name}
-                    className="rounded-full bg-neutral-800 px-3 py-1 text-sm"
+                {tag.options.map((option) => (
+                  <Link
+                    key={option.id}
+                    to={`/records?${tag.param}=${option.id}`}
+                    className="rounded-full bg-neutral-800 px-3 py-1 text-sm hover:bg-neutral-700"
                   >
-                    {name}
-                  </span>
+                    {optionName(option, i18n.language)}
+                  </Link>
                 ))}
               </dd>
             </div>

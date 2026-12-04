@@ -56,6 +56,11 @@ export const en = {
     toTop: "Back to top",
   },
 
+  records: {
+    filtered: "Filtered by tag.",
+    showAll: "Show all",
+  },
+
   home: {
     recent: "Recent records",
     newRecord: "New record",

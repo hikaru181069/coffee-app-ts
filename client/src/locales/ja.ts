@@ -65,6 +65,11 @@ export const ja = {
     toTop: "トップページへ",
   },
 
+  records: {
+    filtered: "タグでしぼりこんでいます。",
+    showAll: "すべて表示",
+  },
+
   home: {
     recent: "最近の記録",
     newRecord: "新しく記録をする",
