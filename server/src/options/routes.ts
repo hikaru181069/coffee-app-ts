@@ -1,9 +1,12 @@
 import { Hono } from "hono";
+import type { Context } from "hono";
 import { findAllOptions } from "./repository.ts";
 
 export const optionsRoutes = new Hono();
 
-optionsRoutes.get("/", async (c) => {
+async function getOptions(context: Context): Promise<Response> {
   const options = await findAllOptions();
-  return c.json(options);
-});
+  return context.json(options);
+}
+
+optionsRoutes.get("/", getOptions);

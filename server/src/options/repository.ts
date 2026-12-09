@@ -8,21 +8,43 @@ import {
   flavors,
 } from "../db/schema.ts";
 
-export async function findAllOptions() {
-  const [originRows, varietyRows, processRows, roastLevelRows, flavorRows] =
-    await Promise.all([
-      db.select().from(origins).orderBy(asc(origins.id)),
-      db.select().from(varieties).orderBy(asc(varieties.id)),
-      db.select().from(processes).orderBy(asc(processes.id)),
-      db.select().from(roastLevels).orderBy(asc(roastLevels.sortOrder)),
-      db.select().from(flavors).orderBy(asc(flavors.id)),
-    ]);
-
+export async function findAllOptions(): Promise<{
+  origins: { id: number; name: string; nameEn: string }[];
+  varieties: { id: number; name: string; nameEn: string }[];
+  processes: { id: number; name: string; nameEn: string }[];
+  roastLevels: {
+    id: number;
+    name: string;
+    nameEn: string;
+    sortOrder: number;
+  }[];
+  flavors: {
+    id: number;
+    name: string;
+    nameEn: string;
+    category: string;
+    categoryEn: string;
+  }[];
+}> {
+  const originRows = await db.select().from(origins).orderBy(asc(origins.id));
+  const varietyRows = await db
+    .select()
+    .from(varieties)
+    .orderBy(asc(varieties.id));
+  const processRows = await db
+    .select()
+    .from(processes)
+    .orderBy(asc(processes.id));
+  const roastLevelRows = await db
+    .select()
+    .from(roastLevels)
+    .orderBy(asc(roastLevels.sortOrder));
+  const flavorRows = await db.select().from(flavors).orderBy(asc(flavors.id));
   return {
     origins: originRows,
     varieties: varietyRows,
     processes: processRows,
     roastLevels: roastLevelRows,
     flavors: flavorRows,
-  };
+  }; //左のoriginsは返す時の名前。表のoriginsとは別
 }
