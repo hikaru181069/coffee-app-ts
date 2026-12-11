@@ -49,3 +49,11 @@ export const users = pgTable("users", {
   isDemo: boolean().notNull().default(false),
   createdAt: timestamp({ withTimezone: true }).notNull().defaultNow(),
 });
+
+export const sessions = pgTable("sessions", {
+  id: text().primaryKey(),
+  userId: integer()
+    .notNull()
+    .references(() => users.id, { onDelete: "cascade" }),
+  expireAt: timestamp({ withTimezone: true }).notNull(),
+});
