@@ -1,8 +1,8 @@
 import {
   findUserByEmail,
-  findUserById,
   createUser,
   updateUser,
+  findUserById,
   deleteUser,
 } from "./users.ts";
 import { hashPassword, verifyPassword } from "../lib/password.ts";
@@ -26,20 +26,25 @@ export async function register(input: {
   name: string;
 }): Promise<RegisterResult> {
   const existing = await findUserByEmail(input.email);
-  if (existing) {
+
+  if (existing !== undefined) {
     return { ok: false, error: "email_taken" };
   }
 
   const passwordHash = await hashPassword(input.password);
   const user = await createUser({
     email: input.email,
-    passwordHash,
+    passwordHash: passwordHash,
     name: input.name,
   });
 
   return {
     ok: true,
-    user: { id: user.id, email: user.email, name: user.name },
+    user: {
+      id: user.id,
+      email: user.email,
+      name: user.name,
+    },
   };
 }
 
@@ -57,12 +62,14 @@ export async function login(input: {
   password: string;
 }): Promise<LoginResult> {
   const user = await findUserByEmail(input.email);
-  if (!user) {
+
+  if (user === undefined) {
     return { ok: false, error: "invalid_credentials" };
   }
 
   const valid = await verifyPassword(user.passwordHash, input.password);
-  if (!valid) {
+
+  if (valid === false) {
     return { ok: false, error: "invalid_credentials" };
   }
 
@@ -76,13 +83,22 @@ export async function login(input: {
     ok: true,
     sessionId: session.id,
     expireAt: session.expireAt,
-    user: { id: user.id, email: user.email, name: user.name },
+    user: {
+      id: user.id,
+      email: user.email,
+      name: user.name,
+    },
   };
 }
 
-export async function getCurrentUser(sessionId: string) {
+type CurrentUser = { id: number; email: string; name: string; isDemo: boolean };
+
+export async function getCurrentUser(
+  sessionId: string,
+): Promise<CurrentUser | null> {
   const found = await findSessionWithUser(sessionId);
-  if (!found) {
+
+  if (found === undefined) {
     return null;
   }
 
@@ -91,7 +107,8 @@ export async function getCurrentUser(sessionId: string) {
     return null;
   }
 
-  const { user } = found;
+  const user = found.user;
+
   return {
     id: user.id,
     email: user.email,
@@ -100,12 +117,16 @@ export async function getCurrentUser(sessionId: string) {
   };
 }
 
-export async function logout(sessionId: string) {
+export async function logout(sessionId: string): Promise<void> {
   await deleteSession(sessionId);
 }
 
-export async function changeName(userId: number, name: string) {
-  const user = await updateUser(userId, { name });
+export async function changeName(
+  userId: number,
+  name: string,
+): Promise<CurrentUser> {
+  const user = await updateUser(userId, { name: name });
+
   return {
     id: user.id,
     email: user.email,
@@ -115,28 +136,34 @@ export async function changeName(userId: number, name: string) {
 }
 
 type ProfileResult =
-  | { ok: true }
-  | { ok: false; error: "demo_user" | "wrong_password" };
+  { ok: true } | { ok: false; error: "demo_user" | "wrong_password" };
 
 export async function changePassword(
   userId: number,
-  input: { currentPassword: string; newPassword: string },
+  input: {
+    currentPassword: string;
+    newPassword: string;
+  },
 ): Promise<ProfileResult> {
   const user = await findUserById(userId);
-  if (!user) {
+  if (user === undefined) {
     throw new Error("user not found");
   }
-  if (user.isDemo) {
+
+  if (user.isDemo === true) {
     return { ok: false, error: "demo_user" };
   }
 
   const valid = await verifyPassword(user.passwordHash, input.currentPassword);
-  if (!valid) {
+
+  if (valid === false) {
     return { ok: false, error: "wrong_password" };
   }
 
   const passwordHash = await hashPassword(input.newPassword);
-  await updateUser(userId, { passwordHash });
+
+  await updateUser(userId, { passwordHash: passwordHash });
+
   await deleteSessionsByUserId(userId);
   return { ok: true };
 }
@@ -146,15 +173,17 @@ export async function deleteAccount(
   password: string,
 ): Promise<ProfileResult> {
   const user = await findUserById(userId);
-  if (!user) {
+  if (user === undefined) {
     throw new Error("user not found");
   }
-  if (user.isDemo) {
+
+  if (user.isDemo === true) {
     return { ok: false, error: "demo_user" };
   }
 
   const valid = await verifyPassword(user.passwordHash, password);
-  if (!valid) {
+
+  if (valid === false) {
     return { ok: false, error: "wrong_password" };
   }
 
