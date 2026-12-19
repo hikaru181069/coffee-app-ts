@@ -91,7 +91,7 @@ export async function login(input: {
   };
 }
 
-type CurrentUser = { id: number; email: string; name: string; isDemo: boolean };
+export type CurrentUser = { id: number; email: string; name: string; isDemo: boolean };
 
 export async function getCurrentUser(
   sessionId: string,
