@@ -1,13 +1,10 @@
 import { z } from "zod";
+import { varieties } from "../db/schema.ts";
 
-const id = z.number().int().positive(); // 選択肢の番号（1以上の整数）
-
-// URL の値は文字で届くので、z.coerce で数に変えてから確かめる。上限は DB の integer の最大値
+const id = z.number().int().positive();
 const urlId = z.coerce.number().int().positive().max(2147483647);
 
-export const recordIdSchema = z.object({
-  id: urlId,
-});
+export const recordIdSchema = z.object({ id: urlId });
 
 export const recordQuerySchema = z.object({
   limit: urlId.optional(),
