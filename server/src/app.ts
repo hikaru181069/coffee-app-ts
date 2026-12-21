@@ -7,6 +7,7 @@ export const app = new Hono();
 
 app.route("/api/options", optionsRoutes);
 
+// 存在しない URL に頼みが来たとき、404 の答えを返す。
 function notFoundHandler(context: Context): Response {
   return context.json(
     { error: { code: "not_found", message: "見つかりません" } },
@@ -16,6 +17,7 @@ function notFoundHandler(context: Context): Response {
 
 app.notFound(notFoundHandler);
 
+// 途中でエラーが起きたとき、画面に返す答え（400 か 500）を作る。
 function errorHandler(error: Error, context: Context): Response {
   if (error instanceof HTTPException && error.status === 400) {
     return context.json(

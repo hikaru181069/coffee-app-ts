@@ -15,6 +15,7 @@ type Session = {
   expireAt: Date;
 };
 
+// 入館証（ログインの印）を 1 枚発行する。
 export async function createSession(data: Session): Promise<Session> {
   const rows = await db.insert(sessions).values(data).returning();
   return rows[0]; //rowsには、今作ったsession1つだけが入っている。リストから取り出すためにrows[0]にしている。createSessionは新しくsessionを作る時にしか動作しない。
@@ -38,10 +39,12 @@ export async function findSessionWithUser(id: string): Promise<
   return rows[0];
 }
 
+// 入館証を 1 枚消す（ログアウト）。
 export async function deleteSession(id: string): Promise<void> {
   await db.delete(sessions).where(eq(sessions.id, id));
 }
 
+// ある会員の入館証を、全部消す。
 export async function deleteSessionsByUserId(userId: number): Promise<void> {
   await db.delete(sessions).where(eq(sessions.userId, userId));
 }

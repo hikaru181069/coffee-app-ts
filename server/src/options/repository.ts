@@ -8,6 +8,7 @@ import {
   flavors,
 } from "../db/schema.ts";
 
+// 産地・品種・精製方法・焙煎度・風味の選択肢を、全部取り出す。
 export async function findAllOptions(): Promise<{
   origins: { id: number; name: string; nameEn: string }[];
   varieties: { id: number; name: string; nameEn: string }[];

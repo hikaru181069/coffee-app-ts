@@ -6,6 +6,7 @@ import type { CurrentUser } from "./service.ts";
 
 type AuthEnv = { Variables: { user: CurrentUser } };
 
+// ログイン中か確かめる。だめなら 401 を返し、よければ会員を渡して窓口に通す。
 async function checkLogin(
   c: Context<AuthEnv>,
   next: Next,

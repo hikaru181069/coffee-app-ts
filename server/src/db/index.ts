@@ -4,6 +4,7 @@ import * as schema from "./schema.ts";
 
 const pool = new pg.Pool({ connectionString: process.env.DATABASE_URL });
 
+// データベースとのつなぎが切れたとき、ログに残す。
 function poolError(error: Error): void {
   console.error("DBとのつなぎが切れました", error);
 }

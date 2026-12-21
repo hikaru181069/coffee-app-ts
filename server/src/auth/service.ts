@@ -20,6 +20,7 @@ type RegisterResult =
   | { ok: true; user: { id: number; email: string; name: string } }
   | { ok: false; error: "email_taken" };
 
+// 会員登録をする。同じメールがすでにあれば、失敗として返す。
 export async function register(input: {
   email: string;
   password: string;
@@ -57,6 +58,7 @@ type LoginResult =
     }
   | { ok: false; error: "invalid_credentials" };
 
+// メールとパスワードを確かめて、合っていれば入館証を発行する。
 export async function login(input: {
   email: string;
   password: string;
@@ -93,6 +95,7 @@ export async function login(input: {
 
 export type CurrentUser = { id: number; email: string; name: string; isDemo: boolean };
 
+// 入館証の合言葉から、ログイン中の会員を返す。使えない・期限切れなら null。
 export async function getCurrentUser(
   sessionId: string,
 ): Promise<CurrentUser | null> {
@@ -117,10 +120,12 @@ export async function getCurrentUser(
   };
 }
 
+// 入館証を消して、ログアウトする。
 export async function logout(sessionId: string): Promise<void> {
   await deleteSession(sessionId);
 }
 
+// 会員の名前を変える。
 export async function changeName(
   userId: number,
   name: string,
@@ -138,6 +143,7 @@ export async function changeName(
 type ProfileResult =
   { ok: true } | { ok: false; error: "demo_user" | "wrong_password" };
 
+// 今のパスワードを確かめて、新しいパスワードに変える。
 export async function changePassword(
   userId: number,
   input: {
@@ -168,6 +174,7 @@ export async function changePassword(
   return { ok: true };
 }
 
+// パスワードを確かめて、会員を退会させる。
 export async function deleteAccount(
   userId: number,
   password: string,

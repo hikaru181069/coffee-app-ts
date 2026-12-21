@@ -29,6 +29,7 @@ export async function findUserByEmail(
   return rows[0];
 }
 
+// 会員名簿に、新しい会員を 1 人登録する。
 export async function createUser(data: {
   email: string;
   passwordHash: string;
@@ -39,11 +40,13 @@ export async function createUser(data: {
   return rows[0];
 }
 
+// 番号から、会員を 1 人探す。
 export async function findUserById(id: number): Promise<User | undefined> {
   const rows = await db.select().from(users).where(eq(users.id, id));
   return rows[0];
 }
 
+// 会員の名前やパスワードを書き換える。
 export async function updateUser(
   id: number,
   data: { name?: string; passwordHash?: string },
@@ -56,10 +59,12 @@ export async function updateUser(
   return rows[0];
 }
 
+// 会員を 1 人、名簿から消す。
 export async function deleteUser(id: number): Promise<void> {
   await db.delete(users).where(eq(users.id, id));
 }
 
+// 指定した日時より古い、お試しの会員をまとめて消す。
 export async function deleteOldDemoUsers(before: Date): Promise<void> {
   await db
     .delete(users)
